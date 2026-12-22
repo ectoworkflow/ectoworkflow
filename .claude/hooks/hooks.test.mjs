@@ -1,7 +1,7 @@
 // Runs the real hooks against temporary git repositories: node --test .claude/hooks/hooks.test.mjs
 import assert from "node:assert/strict"
 import { execFileSync, spawnSync } from "node:child_process"
-import { appendFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs"
+import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { test } from "node:test"
@@ -66,6 +66,17 @@ test("every form of git commit needs a verdict", (t) => {
 test("the settings send PowerShell to the gate", () => {
   const settings = JSON.parse(readFileSync(join(HOOKS, "../settings.json"), "utf8"))
   assert.match("PowerShell", new RegExp(`^(${settings.hooks.PreToolUse[0].matcher})$`))
+})
+
+// Only the workflow's own repository has a plugin manifest: a project that copied .claude/ skips this.
+const MANIFEST = join(HOOKS, "../../.claude-plugin/plugin.json")
+test("the plugin declares the same hooks as the settings", { skip: !existsSync(MANIFEST) }, () => {
+  const summary = (file) =>
+    Object.entries(JSON.parse(readFileSync(file, "utf8")).hooks).map(([event, [{ matcher, hooks }]]) => {
+      const { command, args = [], timeout } = hooks[0]
+      return [event, matcher, [command, ...args].join(" ").match(/[\w-]+\.mjs/)[0], timeout]
+    })
+  assert.deepEqual(summary(MANIFEST), summary(join(HOOKS, "../settings.json")))
 })
 
 test("a commit without behaviour changes passes", (t) => {

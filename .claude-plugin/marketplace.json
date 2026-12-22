@@ -1,0 +1,12 @@
+{
+  "name": "ectoworkflow",
+  "description": "Spec-driven workflow for Claude Code",
+  "owner": { "name": "Salim Zidane" },
+  "plugins": [
+    {
+      "name": "ectoworkflow",
+      "source": "./",
+      "description": "Specs are written and reviewed before the code, and commits wait until the code matches them"
+    }
+  ]
+}

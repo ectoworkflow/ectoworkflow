@@ -32,7 +32,7 @@ Each finding is one of:
 
 ## Record the verdict
 
-Your last action, after writing the report and before returning it: run `node .claude/hooks/verify-gate.mjs record conforms` if your first line is `Conforms`, otherwise `node .claude/hooks/verify-gate.mjs record fails`. This stores the verdict for the commit gate and opens the exchange with the user. Never skip it, never run it twice.
+Your last action, after writing the report and before returning it: run `node .claude/hooks/verify-gate.mjs record conforms` if your first line is `Conforms`, otherwise `node .claude/hooks/verify-gate.mjs record fails`. If the project has no `.claude/hooks/verify-gate.mjs`, the workflow is installed as a plugin: run `node "${CLAUDE_PLUGIN_ROOT}/.claude/hooks/verify-gate.mjs" record ...` instead, from the project root. This stores the verdict for the commit gate and opens the exchange with the user. Never skip it, never run it twice.
 
 ## Report
 

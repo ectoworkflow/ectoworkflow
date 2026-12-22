@@ -11,7 +11,7 @@ A fresh session starts blind. Onboard fixes that in one pass: read what is writt
 
 ## 1. Read the rules
 
-- **`CLAUDE.md`**: the standing rules (commands, pitfalls, what is never done). Read it first; it governs the rest. If it is missing, say so: it starts from `.claude/templates/claude-md.md`.
+- **`CLAUDE.md`**: the standing rules (commands, pitfalls, what is never done). Read it first; it governs the rest. If it is missing, say so: it starts from `.claude/templates/claude-md.md`. If the project has no `.claude/templates/`, the workflow is installed as a plugin and its templates are in `${CLAUDE_PLUGIN_ROOT}/.claude/templates/`.
 - **`FLOW.md`**: how a change moves through the workflow, if it exists.
 
 ## 2. Read the specs index and the vocabulary
