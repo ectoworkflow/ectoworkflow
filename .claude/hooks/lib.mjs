@@ -7,9 +7,9 @@ import { join, resolve } from "node:path"
 // Every changed path counts as behaviour except these. Adapt the list to the project.
 export const NOT_BEHAVIOUR = [
   /^docs\//,
-  /^\.claude\//,
+  /^\.claude(-plugin)?\//,
   /^(CLAUDE|FLOW|README)\.md$/,
-  /^\.gitignore$/,
+  /^(\.gitignore|LICENSE)$/,
 ]
 
 export const root = process.env.CLAUDE_PROJECT_DIR || process.cwd()

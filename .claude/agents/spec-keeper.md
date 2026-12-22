@@ -17,7 +17,7 @@ The caller names the mode. If it does not, ask in your report and write nothing.
 
 ## The format of a spec
 
-If `docs/specs/README.md` exists, its format and maintenance rules take precedence. Otherwise, the templates in `.claude/templates/` are the format: `spec.md` for a spec, `specs-index.md` for `docs/specs/README.md`, the index. A new spec starts as a copy of `spec.md`, with every comment deleted once its section is filled. Follow the guidance in those comments for existing specs too.
+If `docs/specs/README.md` exists, its format and maintenance rules take precedence. Otherwise, the templates in `.claude/templates/` are the format (if the project has no such folder, the workflow is installed as a plugin and they are in `${CLAUDE_PLUGIN_ROOT}/.claude/templates/`): `spec.md` for a spec, `specs-index.md` for `docs/specs/README.md`, the index. A new spec starts as a copy of `spec.md`, with every comment deleted once its section is filled. Follow the guidance in those comments for existing specs too.
 
 ## Method
 

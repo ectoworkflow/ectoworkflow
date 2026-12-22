@@ -1,0 +1,40 @@
+{
+  "name": "ectoworkflow",
+  "description": "Spec-driven workflow for Claude Code: specs are written and reviewed before the code, and commits wait until the code matches them",
+  "author": { "name": "Salim Zidane", "url": "https://github.com/ectoworkflow" },
+  "homepage": "https://github.com/ectoworkflow/ectoworkflow",
+  "repository": "https://github.com/ectoworkflow/ectoworkflow",
+  "license": "MIT",
+  "keywords": ["spec-driven-development", "workflow", "specs", "subagents", "hooks", "skills", "code-review"],
+  "skills": ["./.claude/skills/"],
+  "agents": [
+    "./.claude/agents/humanizer.md",
+    "./.claude/agents/spec-keeper.md",
+    "./.claude/agents/spec-verifier.md"
+  ],
+  "outputStyles": "./.claude/output-styles/",
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/.claude/hooks/spec-check.mjs"], "timeout": 15 }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit|Bash|PowerShell",
+        "hooks": [
+          { "type": "command", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/.claude/hooks/verify-gate.mjs"], "timeout": 30 }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/.claude/hooks/verify-gate.mjs"], "timeout": 10 }
+        ]
+      }
+    ]
+  }
+}

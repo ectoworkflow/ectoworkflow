@@ -30,7 +30,7 @@ When a domain word turns out to be ambiguous, settle it against the code: decode
 
 ## 2. Specify and plan
 
-**The specs.** Launch the `spec-keeper` subagent in *specify* mode. Tell it the target behaviour, spec by spec and section by section in the outline of `.claude/templates/spec.md` (`Terms`, `Where it lives`, `Behaviour`, `Constraints`, `Known limitations`), plus any new or changed term and which spec or the index it belongs to. Write rules with concrete values, so that the code can later be checked against each one. Check its report against what was agreed.
+**The specs.** Launch the `spec-keeper` subagent in *specify* mode. Tell it the target behaviour, spec by spec and section by section in the outline of the spec template (`Terms`, `Where it lives`, `Behaviour`, `Constraints`, `Known limitations`), plus any new or changed term and which spec or the index it belongs to. Write rules with concrete values, so that the code can later be checked against each one. Check its report against what was agreed.
 
 **The plan.** Write `plan-<slug>.md` in the session scratchpad, with no implementation code:
 
