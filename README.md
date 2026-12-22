@@ -1,32 +1,11 @@
-# ectoworkflow
+<div align="center">
 
-A workflow for Claude Code in which the specs are written before the code, and the code is checked against them before each commit. [FLOW.md](FLOW.md) describes the steps and what the hooks enforce.
+<img src="docs/assets/ectoworkflow.png" alt="ectoworkflow" width="480">
 
-## Install in a project
+A workflow for Claude Code in which the specs are written before the code, and the code is checked against them before each commit.
 
-You need git and Node.js, and the project must be a git repository.
+</div>
 
-1. Copy `.claude/` and `FLOW.md` to the project root. Leave out `.claude/settings.local.json`, which holds your personal permissions. If the project already has a `.claude/settings.json`, merge the `outputStyle` and `hooks` keys into it.
-2. Copy `.claude/templates/claude-md.md` to `CLAUDE.md` and fill it in. If the project already has a `CLAUDE.md`, add the `Commands` table: `spec-verifier` runs only the commands marked side-effect free.
-3. Adapt `NOT_BEHAVIOUR` in `.claude/hooks/lib.mjs`: the paths whose changes need no spec.
-4. Start a new Claude Code session and run `/onboard`.
-5. If the project already has code, ask Claude to run `spec-keeper` in sync mode to write the first specs.
+## Flow
 
-## What is in `.claude/`
-
-| Path | Role |
-|---|---|
-| `skills/onboard` | Reports the state of the project at the start of a session |
-| `skills/thinking` | Turns an intended change into reviewed specs |
-| `agents/spec-keeper.md` | Writes `docs/specs/` |
-| `agents/spec-verifier.md` | Checks the code against the specs |
-| `agents/humanizer.md` | Rewrites prose that sounds generated |
-| `hooks/` | The end-of-turn reminder, the commit gate and their tests |
-| `output-styles/ecto.md` | The style of Claude's answers, turned on in `settings.json` |
-| `templates/` | Starting points for a spec, the specs index and `CLAUDE.md` |
-
-## Test the hooks
-
-```
-node --test .claude/hooks/hooks.test.mjs
-```
+<img src="docs/assets/flow.png" alt="Diagram of the workflow. /onboard leads to /thinking, where spec-keeper writes docs/specs/, three Goldfish review the draft and humanizer polishes the specs. You approve the specs, the code is implemented against them, and spec-verifier compares the two. You decide what to fix, which leads back to the code. verify-gate lets the commit through only after a Conforms, and code and specs go into git together." width="100%">
