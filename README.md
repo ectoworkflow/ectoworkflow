@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/ectoworkflow.png" alt="ectoworkflow" width="480">
+<img src="docs/assets/ectoworkflow.png" alt="ectoworkflow" width="420">
 
 A workflow for Claude Code in which the specs are written before the code, and the code is checked against them before each commit.
 
