@@ -7,9 +7,13 @@
 //
 //   UserPromptSubmit hook: the user has answered, the exchange closes.
 //
-//   PreToolUse hook (Edit, Write, MultiEdit, NotebookEdit, Bash): blocks edits during the
+//   PreToolUse hook (Edit, Write, MultiEdit, NotebookEdit, Bash, PowerShell): blocks edits during the
 //   exchange, and blocks any git commit of behaviour changes unless the last verdict was
 //   "conforms" on exactly the current working tree.
+//
+// The gate prevents oversights; it does not stop a deliberate bypass. A shell command that
+// writes a file (`echo ... > app.js`) passes during the exchange, and so does a commit made
+// through a git alias or a script.
 //
 // A block exits with code 2: the tool call is cancelled and stderr goes back to Claude.
 import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs"
@@ -17,6 +21,11 @@ import { changedPaths, fingerprint, isBehaviour, readPayload, statePath } from "
 
 const VERDICT = statePath("verdict")
 const EXCHANGE = statePath("exchange")
+
+// `git commit` with any global options before the subcommand (-C path, -c key=value, --no-pager).
+const VALUE = String.raw`(?:"[^"]*"|'[^']*'|[^\s"'])+`
+const OPTION = String.raw`(?:(?:-[Cc]|--git-dir|--work-tree|--namespace|--config-env)\s+${VALUE}|(?!-[Cc]\s)--?[\w-]+(?:=${VALUE})?)`
+const COMMIT = new RegExp(String.raw`(?:^|[\s;&|({"'\\/])git(?:\.exe)?["']?(?:\s+${OPTION})*\s+commit(?![\w-])`)
 
 function block(message) {
   process.stderr.write(message)
@@ -48,8 +57,8 @@ if (payload.hook_event_name === "UserPromptSubmit") {
 if (payload.hook_event_name !== "PreToolUse") process.exit(0)
 
 const tool = payload.tool_name
-const command = tool === "Bash" ? String(payload.tool_input?.command ?? "") : ""
-const isCommit = /(^|[\s;&|(])git\s+(-C\s+\S+\s+)?commit\b/.test(command)
+const command = ["Bash", "PowerShell"].includes(tool) ? String(payload.tool_input?.command ?? "") : ""
+const isCommit = COMMIT.test(command)
 const isEdit = ["Edit", "Write", "MultiEdit", "NotebookEdit"].includes(tool)
 
 if (!isEdit && !isCommit) process.exit(0)

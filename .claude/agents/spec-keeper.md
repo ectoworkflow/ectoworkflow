@@ -13,7 +13,7 @@ You write the project's specs. They live in `docs/specs/<domain>.md`, in the lan
 The caller names the mode. If it does not, ask in your report and write nothing.
 
 - **Specify**: you receive the target behaviour of a change that has not been coded yet. Write the specs as they must read once the change is done. The code is the authority for everything the change does not touch; for what it touches, the target behaviour you were given is. Never invent a behaviour, a value or a file the caller did not give you: list what is missing in your report instead.
-- **Sync**: the code is the authority. Describe it as it is, for a change the user has accepted after the fact, or for a project whose specs do not exist yet. Establish what changed with read-only git (`git status`, `git diff`, `git log`, `git show`), or, for a first spec, read the code of the domain.
+- **Sync**: the code is the authority. Describe it as it is, for a change the user has accepted after the fact, or for a project whose specs do not exist yet. Establish what changed with read-only git (`git status`, `git diff HEAD`, `git log`, `git show`), or, for a first spec, read the code of the domain.
 
 ## The format of a spec
 

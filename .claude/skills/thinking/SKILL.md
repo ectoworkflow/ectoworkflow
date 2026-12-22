@@ -61,7 +61,7 @@ Then launch the `humanizer` subagent on every spec file changed, so the contract
 
 ## 5. Stop
 
-Hand over the list of spec files changed (the user reads them with `git diff -- docs/specs/`), the plan's full path, the rejected findings with their reasons, and a size for the implementation in concrete units (files, rough time). End on the one line that moves forward: "Say *implement* to start." Then **stop**: implementation starts only on the user's explicit go-ahead, and that go-ahead approves the specs as written.
+Hand over the list of spec files changed (the user reads them with `git diff HEAD -- docs/specs/`), the plan's full path, the rejected findings with their reasons, and a size for the implementation in concrete units (files, rough time). End on the one line that moves forward: "Say *implement* to start." Then **stop**: implementation starts only on the user's explicit go-ahead, and that go-ahead approves the specs as written.
 
 If the user drops the change instead, offer to restore `docs/specs/` with git, and do it only on their yes.
 

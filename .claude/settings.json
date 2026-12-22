@@ -1,4 +1,5 @@
 {
+  "outputStyle": "ecto",
   "hooks": {
     "Stop": [
       {
@@ -9,7 +10,7 @@
     ],
     "PreToolUse": [
       {
-        "matcher": "Edit|Write|MultiEdit|NotebookEdit|Bash",
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit|Bash|PowerShell",
         "hooks": [
           { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/verify-gate.mjs\"", "timeout": 30 }
         ]
