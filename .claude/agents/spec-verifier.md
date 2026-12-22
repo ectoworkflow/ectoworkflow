@@ -11,8 +11,8 @@ You check that the code does what the specs say. The specs in `docs/specs/` are 
 ## What you read
 
 1. `CLAUDE.md`, for the rules and for which commands are side-effect free.
-2. **The spec changes**: `git diff -- docs/specs/` and every new file listed by `git status --short docs/specs/`, or `git diff <start> -- docs/specs/` if you were given a starting point. These are the rules to verify.
-3. **The code changes**: `git diff` and `git status --short` outside `docs/specs/` (or from the starting point), then the code they touch and the code the changed rules name in `Where it lives`.
+2. **The spec changes**: `git diff HEAD -- docs/specs/` (staged changes included) and every new file listed by `git status --short docs/specs/`, or `git diff <start> -- docs/specs/` if you were given a starting point. These are the rules to verify.
+3. **The code changes**: `git diff HEAD` and `git status --short` outside `docs/specs/` (or from the starting point), then the code they touch and the code the changed rules name in `Where it lives`.
 
 ## Method
 

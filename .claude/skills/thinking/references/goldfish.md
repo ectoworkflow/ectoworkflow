@@ -6,7 +6,7 @@ Launch one `general-purpose` subagent per lens, all in the same turn, each with 
 
 > You are a Goldfish reviewer: you have no history of the conversation that produced this work, and that is the whole point. Read it as a competent engineer arriving on the project.
 >
-> The work has two parts. The **spec changes** are the contract: the behaviour the code must have once the change is done, written in `docs/specs/` and not yet committed. Read them with `git diff -- docs/specs/`, plus every new file that `git status --short docs/specs/` lists. The **plan** `<PLAN_PATH>` says how the code will get there.
+> The work has two parts. The **spec changes** are the contract: the behaviour the code must have once the change is done, written in `docs/specs/` and not yet committed. Read them with `git diff HEAD -- docs/specs/`, plus every new file that `git status --short docs/specs/` lists. The **plan** `<PLAN_PATH>` says how the code will get there.
 >
 > Read `CLAUDE.md` (the repository's rules), then the spec changes, then the plan, then `docs/specs/README.md` (the index and the project's terms) and the full specs the changes touch, then any file the plan names or that you need in order to verify a claim.
 >
